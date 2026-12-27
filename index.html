@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viberater</title>
+<meta name="description" content="Badges that show how vibe-coded a project is.">
+<style>
+:root {
+  --bg: #f4f4f5;
+  --surface: #ffffff;
+  --text: #18181b;
+  --muted: #52525b;
+  --border: #d4d4d8;
+  --accent: #a15c00;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 32px 16px 48px;
+}
+h1 {
+  font-size: 1.75rem;
+  margin: 0 0 12px;
+}
+h2 {
+  font-size: 1.125rem;
+  margin: 0 0 8px;
+}
+.range {
+  color: var(--muted);
+  font-weight: 400;
+}
+p {
+  margin: 0 0 12px;
+  max-width: 65ch;
+}
+section {
+  margin-top: 32px;
+}
+a {
+  color: var(--accent);
+}
+dl.scores {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+}
+dl.scores > div {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  gap: 12px;
+}
+dt {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+dd {
+  margin: 0;
+}
+.style {
+  margin-top: 32px;
+}
+.badges {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+  justify-items: start;
+}
+.keys-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.meter-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.badge {
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 4px;
+  cursor: pointer;
+  line-height: 0;
+  max-width: 100%;
+}
+.badge img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.badge:hover {
+  border-color: var(--border);
+}
+.badge[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.badge:focus-visible,
+.copy:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+.selected {
+  font-weight: 600;
+  margin: 16px 0 8px;
+}
+.snippet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  margin: 0 0 8px;
+}
+.snippet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.snippet-label {
+  color: var(--text);
+}
+.snippet-note {
+  font-size: 0.8125rem;
+}
+.snippet pre {
+  margin: 0;
+  padding: 10px;
+  overflow-x: auto;
+}
+pre code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8125rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.copy {
+  font: inherit;
+  font-size: 0.8125rem;
+  min-width: 4.5rem;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  flex: none;
+}
+.copy:hover {
+  border-color: var(--muted);
+}
+footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+footer a {
+  color: inherit;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+@media (max-width: 480px) {
+  main { padding: 24px 16px 40px; }
+  h1 { font-size: 1.5rem; }
+  .meter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (forced-colors: active) {
+  .badge[aria-pressed="true"] {
+    border-color: Highlight;
+    outline: 3px solid Highlight;
+    outline-offset: 1px;
+  }
+  .badge:focus-visible {
+    outline: 2px dashed CanvasText;
+    outline-offset: 4px;
+  }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Viberater</h1>
+    <p>Viberater is a set of badges that show how vibe-coded a project is. There is no tool and no service. I decide the score for each of my projects myself, and I link the matching image in its README.</p>
+  </header>
+
+  <section>
+    <h2>What the score means</h2>
+    <p>The score shows how many of the project's decisions the AI made, and how many I made. It does not show who typed the code. A project where the AI wrote every line can still score low, if I decided the design, the structure and the behaviour.</p>
+    <dl class="scores">
+      <div><dt>0</dt><dd>I made every decision.</dd></div>
+      <div><dt>5</dt><dd>About half. I decided the important things, and I let the AI decide the rest.</dd></div>
+      <div><dt>10</dt><dd>I wrote one prompt and accepted what came back.</dd></div>
+      <div><dt>11</dt><dd>Only on the meter. For projects where not even the idea was mine.</dd></div>
+    </dl>
+  </section>
+
+  <section>
+    <h2>Badges</h2>
+    <p>Pick a badge, then copy the snippet into your README.</p>
+    <div id="styles"></div>
+  </section>
+
+  <footer>
+    <p><a href="https://github.com/skorokithakis/viberater">Source on GitHub</a> &middot; <a href="LICENSE">CC0 1.0</a></p>
+  </footer>
+</main>
+<div id="copy-status" class="visually-hidden" role="status" aria-live="polite"></div>
+
+<script>
+const styles = [
+  { name: 'Keys', folder: 'keys', max: 10, width: 312 },
+  { name: 'Meter', folder: 'meter', max: 11, width: 200 },
+];
+const baseUrl = 'https://skorokithakis.github.io/viberater';
+const defaultScore = 5;
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function markdownSnippet(style, score, extension) {
+  return `[![Vibe-coded: ${score} out of ${style.max}](${baseUrl}/${style.folder}/${score}.${extension})](${baseUrl}/)`;
+}
+
+function htmlSnippet(style, score) {
+  return `<a href="${baseUrl}/"><img src="${baseUrl}/${style.folder}/${score}.png" width="${style.width}" alt="Vibe-coded: ${score} out of ${style.max}"></a>`;
+}
+
+function announceCopy(message) {
+  const status = document.getElementById('copy-status');
+  status.textContent = '';
+  setTimeout(() => {
+    status.textContent = message;
+  }, 0);
+}
+
+async function copySnippet(button) {
+  const code = button.closest('.snippet').querySelector('code').textContent;
+  try {
+    await navigator.clipboard.writeText(code);
+    button.textContent = 'Copied';
+    announceCopy(`Copied ${button.dataset.snippetName}`);
+  } catch {
+    button.textContent = 'Copy failed';
+    announceCopy(`Could not copy ${button.dataset.snippetName}`);
+  }
+  clearTimeout(button.copyTimer);
+  button.copyTimer = setTimeout(() => {
+    button.textContent = 'Copy';
+  }, 1500);
+}
+
+function renderSnippets(container, style, score) {
+  container.replaceChildren();
+  container.append(element('p', 'selected', `Selected: ${score} out of ${style.max}`));
+  const snippets = [
+    { label: 'Markdown, SVG', code: markdownSnippet(style, score, 'svg') },
+    { label: 'HTML, PNG', code: htmlSnippet(style, score) },
+    { label: 'Markdown, PNG', code: markdownSnippet(style, score, 'png'), note: '2x image, so it shows at double size' },
+  ];
+  for (const { label, code, note } of snippets) {
+    const block = element('div', 'snippet');
+    const header = element('div', 'snippet-header');
+    const title = element('span');
+    title.append(element('span', 'snippet-label', label));
+    if (note) title.append(' ', element('span', 'snippet-note', `(${note})`));
+    const button = element('button', 'copy', 'Copy');
+    button.type = 'button';
+    const snippetName = `${style.folder} ${label.replace(', ', ' ')} snippet`;
+    button.dataset.snippetName = snippetName;
+    button.setAttribute('aria-label', `Copy ${snippetName}`);
+    button.addEventListener('click', () => copySnippet(button));
+    header.append(title, button);
+    const pre = document.createElement('pre');
+    const codeNode = element('code', '', code);
+    pre.append(codeNode);
+    block.append(header, pre);
+    container.append(block);
+  }
+}
+
+const stylesRoot = document.getElementById('styles');
+
+for (const style of styles) {
+  let selectedScore = defaultScore;
+  const section = element('section', 'style');
+  const heading = document.createElement('h2');
+  heading.append(style.name, ' ', element('span', 'range', `0\u2013${style.max}`));
+  const grid = element('div', `badges ${style.folder}-grid`);
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', `${style.name} badges`);
+  const snippets = element('div');
+
+  const update = () => {
+    for (const button of grid.children) {
+      button.setAttribute('aria-pressed', String(Number(button.dataset.score) === selectedScore));
+    }
+    renderSnippets(snippets, style, selectedScore);
+  };
+
+  for (let score = 0; score <= style.max; score++) {
+    const button = element('button', 'badge');
+    button.type = 'button';
+    button.dataset.score = String(score);
+    const image = document.createElement('img');
+    image.src = `${style.folder}/${score}.svg`;
+    image.alt = `Vibe-coded: ${score} out of ${style.max}`;
+    image.width = style.width;
+    button.append(image);
+    button.addEventListener('click', () => {
+      selectedScore = score;
+      update();
+    });
+    grid.append(button);
+  }
+
+  section.append(heading, grid, snippets);
+  stylesRoot.append(section);
+  update();
+}
+</script>
+</body>
+</html>
