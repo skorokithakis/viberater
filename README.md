@@ -1,5 +1,7 @@
 # Viberater
 
+[![Vibe-coded: 9 out of 10](https://skorokithakis.github.io/viberater/keys/9.svg)](https://skorokithakis.github.io/viberater/)
+
 Viberater is a set of badges showing how vibe-coded a project is. The author picks the score himself; it is not a tool or a service.
 
 **[All badges and copy-paste snippets are at skorokithakis.github.io/viberater](https://skorokithakis.github.io/viberater/)**
